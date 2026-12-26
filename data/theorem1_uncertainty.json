@@ -1,0 +1,60 @@
+{
+  "constants_codata2018": {
+    "h_J_s": "6.62607015e-34",
+    "hbar_eV_fs": "0.658211956950906569807351218244",
+    "hbar_over_2_eV_fs": "0.329105978475453284903675609122",
+    "fwhm_gaussian_bound_eV_fs": "1.8249510486854599408097435537"
+  },
+  "target_1fs_1meV": {
+    "product_eV_fs": "0.001",
+    "ratio_to_hbar_over_2": "0.00303853489575725240250047",
+    "deficit_factor_rms": "329.105978475",
+    "deficit_factor_fwhm": "1824.95104869",
+    "single_laser_min_sigma_t_fs": "329.105978475453284903676",
+    "single_laser_min_fwhm_t_fs": "774.985355053521562406207"
+  },
+  "sympy_residuals": {
+    "chirped_spectral_variance": "0",
+    "chirped_excess_over_1_over_4se2": "(s0**2 + se**2)/(phi2_r**2 + 4*s0**4 + 4*s0**2*se**2)",
+    "robertson_schrodinger_det_minus_hbar2_over_4": "0"
+  },
+  "muller2024_chirp": {
+    "GDD_fs2": "54300",
+    "tau_L_fwhm_fs": "25000",
+    "tau_e_fwhm_fs": "200",
+    "sigma0_fs": "2.557334643",
+    "fwhm0_fs": "6.022062879",
+    "tl_optical_fwhm_meV": "303.0441703",
+    "electron_fourier_fwhm_meV": "9.124755243",
+    "chirp_inst_fwhm_meV": "2.424275716",
+    "exact_coherent_fwhm_eff_meV": "9.441588834",
+    "observed_feature_meV": "11"
+  },
+  "bipartite_covariance": {
+    "separable_sigma_te_fs": "0.2",
+    "separable_sigma_Ee_eV": "1.64552989238",
+    "separable_sigma_Ep_meV": "0.2",
+    "separable_sigma_tp_fs": "1645.52989238",
+    "separable_cross_eV_fs": "0.00004",
+    "separable_cross_over_hbar_over_2": "0.0001215413958302900961",
+    "tmsv_r": "0.5",
+    "tmsv_det_over_hbar_over_2_pow4": "1.0",
+    "tmsv_H_min_eigenvalue": "-4.753548591e-75",
+    "tmsv_H_evals_eVfs_scale": [
+      "-4.753548591e-75",
+      "1.976662114e-82",
+      "4.204227538",
+      "4178305.367"
+    ],
+    "tmsv_cross_eV_fs": "6.17232253926e-5",
+    "tmsv_cross_over_hbar_over_2": "0.000187548174234",
+    "single_particle_violating_min_eval": "-0.0985897146448"
+  },
+  "causal_lti_resonance": {
+    "hbar_gamma_meV": "0.2",
+    "intensity_lifetime_ps": "3.29105978475",
+    "tau_r_times_dE_over_hbar": "1.0",
+    "comb_hw_Omega_eV": "2.0",
+    "envelope_fourier_m1_log_arg": "-500000.0"
+  }
+}

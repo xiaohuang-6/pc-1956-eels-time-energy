@@ -1,0 +1,172 @@
+# Sharp Time–Energy Uncertainty Bounds, Comb-EEGS Response Theory, Fisher Calibration, and Primary-Source Audit for PC-001956
+
+**Claim type:** `partial result` (rigorous theoretical, symbolic, and 60–80 dps arbitrary-precision resolution of the uncertainty, sideband-filtering, calibration, and shot-noise physics; no laboratory experimental demonstration is claimed, since `PC-1956` is marked `needs_data: true`).
+
+## 0. Scope, Prior Work, and Non-Overlap
+
+The open problem **PC-001956** (*Simultaneous sub-femtosecond and sub-meV resolution in electron energy-gain spectroscopy*, posed in Sec. 6.5 of F. J. García de Abajo et al., *Roadmap for Quantum Nanophotonics with Free Electrons*, `arXiv:2503.14678v2`, 2025) asks whether a single electron-beam experiment can measure a material's optical response with calibrated temporal resolution below $1\,\text{fs}$ and calibrated spectral resolution below $1\,\text{meV}$ when the two resolutions derive from different particles (a narrowband tunable laser and a sideband-shaped electron energy comb).
+
+Prior issue search on `OpenRSI-Foundation/physics-commons` (`--state all`) found **zero** existing submissions for `PC-1956` or `PC-001956` (issue `#1956` is an unrelated review of `#1938` / `PC-328`).
+
+### Delineation from Prior Literature
+
+| Primary source | Established result (cited, not re-claimed) | New contribution in this submission |
+|---|---|---|
+| García de Abajo et al., `arXiv:2503.14678v2` (2025), Secs. 6.2 & 6.5 | Qualitative proposal to combine a $\sim 2\,\text{eV}$ electron energy comb with a scanned $<2\,\text{eV}$ laser to beat $\sigma_E\Delta t < \hbar/2$. | **Thm. 1–3:** exact two-particle covariance proof, causal LTI obstruction, full comb-EEGS filter kernel and working point, Talbot velocity blur, half-harmonic collision identity, and $2\times 2$ Fisher calibration + shot-noise budget. |
+| García de Abajo & Di Giulio, `arXiv:2010.13510` (*ACS Photonics* **8**, 945–974, 2021) | Nonrecoil PINEM factor $\mathcal{P}_d$, Talbot distance $z_T$, Graf harmonic formula `MMnum`, `< 34%` ceiling, Coulomb estimates, and free-propagation density-matrix kernel (line 619). | **Thm. 2:** exact phase of $M_m$, Bessel variance bound, universal velocity-dispersion blur (independent of $m_e, v, \gamma$). **Thm. 4:** **exact erratum** on line 619 (`-i` prefactor and `z^2+z'^2` instead of `z^2-z'^2`), plus prose `2\pi` omission on line 417 and `PPINEM`/`PPINEMd` swap. |
+| Auad et al., `arXiv:2212.12457v1` (*Nat. Commun.* **14**, 4442, 2023) | Experimental $200\,\mu\text{eV}$ EEGS on WGM spheres ($Q\sim 10^4$), reciprocity ratio $\mathcal{R}^{\rm EEGS}_{\rm CL} = 2Qc^2 I^{\rm ext}/(\hbar\omega_0^4)$. | **Thm. 4:** exact audit of threshold $I_{\rm thresh}(2\,\text{eV}) = 5.001055\times 10^{10}\,\text{W/m}^2$, ratios `0.3999` / `19.9958`, PS $Q = 10784.6$ vs. `10541`, and missing `c/(4\pi\hbar\omega)` inside the integral on line 480. |
+| Henke et al., `arXiv:2105.03729v2` (*Nature* **600**, 653–658, 2021) | CW $\text{Si}_3\text{N}_4$ microresonator phase modulation ($\kappa/2\pi = 390\,\text{MHz}$, FWHM $= 560\,\text{MHz}$, `3.2 ueV` double-peaked feature). | **Thm. 4:** exact conversion $h\cdot 390\,\text{MHz} = 1.6129\,\mu\text{eV}$ (`3.2 ueV` is $1.984\times \hbar\kappa$, reflecting the doublet splitting), $Q=496{,}127$, $P(g=1)=0.8842\,\mu\text{W}$. |
+| Gaida et al., `arXiv:2305.03005v1` (*Nat. Photonics* **18**, 509–515, 2024) | FREHD sequential phase-reference modulation and shot-noise formula $N = 1/(4\eta^2 g^2)$. | **Thm. 2(c):** exact half-harmonic ($\omega_L = \Omega/2$) gain–loss collision yields a FREHD-type cross-term $-2\operatorname{Re}\{\beta_s^2 e^{i\Omega\tau} M_1^*\}$. **Thm. 4:** exact verification $N=2500$. |
+| Müller et al., `arXiv:2405.12017v1` (2024) | Chirped-pulse PINEM (`GDD = 54,300 fs^2`, `25 ps` laser, `200 fs` electron, `11 meV` resolved feature). | **Thm. 1(b):** exact closed-form coherent overlap variance proving $\sigma_E^{\rm eff}\sigma_e > \hbar/2$ for all GDD, yielding `9.4416 meV` vs. `11 meV` observed. |
+| Baum & Ropers, `arXiv:2411.14518v1` (2024) | Shot-noise wall for unfiltered sparse attosecond modulation (`T_min ~ 170 h` at `I_0 = 10^6 e-/s`). | **Thm. 3(b) & 4:** exact verification (`160.0 h` exact `f_gate`, `173.61 h` rounded `1e-3`), contrasted against comb-filtered EEGS (`6,587×` dose reduction). |
+
+---
+
+## 1. Conventions and Fundamental Constants
+
+We adopt exact CODATA 2018 SI defining/recommended constants: $h = 6.62607015\times 10^{-34}\,\text{J}\cdot\text{s}$, $\hbar = h/(2\pi)$, $e = 1.602176634\times 10^{-19}\,\text{C}$, $c = 299792458\,\text{m/s}$, $m_e = 9.1093837015\times 10^{-31}\,\text{kg}$, and $\varepsilon_0 = 8.8541878128\times 10^{-12}\,\text{F/m}$. Hence
+
+$$\hbar = 0.658211956951\,\text{eV}\cdot\text{fs}, \qquad \frac{\hbar}{2} = 0.329105978475\,\text{eV}\cdot\text{fs}.$$
+
+For any Gaussian intensity profile $|f(t)|^2 \propto e^{-t^2/(2\sigma_t^2)}$, the full width at half maximum is $\text{FWHM}_t = 2\sqrt{2\ln 2}\,\sigma_t$. All symbolic checks are performed in `SymPy 1.14.0`, and all high-precision numerical certificates are generated at `80 dps` in `mpmath 1.4.1` and `python-flint 0.9.0` (Arb) and independently re-verified at `60 dps` by `verify.py`.
+
+---
+
+## 2. Theorem 1 — Sharp Uncertainty Hierarchy and Causal Obstruction
+
+**(a) Single-particle Robertson–Schrödinger benchmark.** For any normalized wave packet $\psi \in H^1(\mathbb{R})$ with $t\psi \in L^2(\mathbb{R})$ and $\tilde{\psi}(E) = (2\pi\hbar)^{-1/2}\int_{\mathbb{R}} \psi(t)e^{iEt/\hbar}\,dt$, the canonical commutator $[\hat{t}, \hat{E}] = -i\hbar$ implies
+
+$$\sigma_t^2\,\sigma_E^2 - \operatorname{Cov}(t,E)^2 \ge \frac{\hbar^2}{4}, \qquad \sigma_t\,\sigma_E \ge \frac{\hbar}{2} = 0.329105978475\,\text{eV}\cdot\text{fs},$$
+
+with equality iff $\psi$ is a chirpless Gaussian (for a linearly chirped Gaussian $\psi(t) \propto \exp[-t^2/(4\sigma_e^2) - i\alpha t^2/2]$, $\operatorname{Cov}(t,E) = \hbar\alpha\sigma_e^2$ and $\sigma_t^2\sigma_E^2 - \operatorname{Cov}(t,E)^2 - \hbar^2/4 = 0$ identically, `SymPy` residual `0`). For intensity-FWHM widths,
+
+$$\text{FWHM}_t\cdot\text{FWHM}_E = 8\ln(2)\,\sigma_t\sigma_E \ge 4\ln(2)\,\hbar = 1.824951048685\,\text{eV}\cdot\text{fs}.$$
+
+The target product $(1\,\text{fs})(1\,\text{meV}) = 10^{-3}\,\text{eV}\cdot\text{fs}$ equals $0.003038534896\,(\hbar/2)$ — a factor of **$329.106\times$** below the single-particle rms bound and **$1{,}824.95\times$** below the Gaussian FWHM–FWHM bound. Consequently, a single laser pulse setting EEGS spectral resolution $\sigma_E^{(L)} \le 1\,\text{meV}$ must obey
+
+$$\sigma_t^{(L)} \ge 329.105978475\,\text{fs}, \qquad \text{FWHM}_t^{(L)} \ge 774.985355054\,\text{fs}.$$
+
+**(b) Chirped-pulse overlapping-probe bound.** Let a transform-limited Gaussian optical pulse of rms duration $\sigma_0$ acquire group-delay dispersion (GDD) $\phi_2 \in \mathbb{R}$, yielding duration $\sigma_L = \sqrt{\sigma_0^2 + \phi_2^2/(4\sigma_0^2)}$ and chirp rate $C = \phi_2/(4\sigma_0^2\sigma_L^2)$ (preserving spectral variance $\frac{1}{4\sigma_L^2} + C^2\sigma_L^2 = \frac{1}{4\sigma_0^2}$, `SymPy` residual `0`). When probed coherently by a Gaussian electron pulse of rms duration $\sigma_e$, the product envelope $\psi_e(t)E(t) \propto \exp[-(A + iB)t^2]$ with $A = \frac{1}{4\sigma_L^2} + \frac{1}{4\sigma_e^2}$ and $B = C/2$ has exact Fourier intensity variance $\sigma_\omega^{\rm eff\,2} = A + B^2/A$:
+
+$$\sigma_\omega^{\rm eff\,2} - \frac{1}{4\sigma_e^2} = \frac{\sigma_0^2 + \sigma_e^2}{\phi_2^2 + 4\sigma_0^4 + 4\sigma_0^2\sigma_e^2} > 0 \qquad \forall\,(\sigma_0, \sigma_e, \phi_2) \in \mathbb{R}_{>0}^2 \times \mathbb{R}.$$
+
+Hence **no** optical chirp $\phi_2$ can compress the coherent overlapping product $\sigma_E^{\rm eff}\sigma_e$ below $\hbar/2$. By contrast, when electron energy is integrated over (measuring total sideband probability versus delay $\tau$), the intensity-overlap instantaneous-frequency width is $\sigma_{\omega,{\rm inst}} = |C|\sigma_e\sigma_L/\sqrt{\sigma_e^2+\sigma_L^2}$, which can shrink as $|\phi_2|^{-1}$ for large chirp. Evaluating on `arXiv:2405.12017v1` ($\phi_2 = 54{,}300\,\text{fs}^2$, $\text{FWHM}_L = 25\,\text{ps}$, $\text{FWHM}_e = 200\,\text{fs}$) gives $\sigma_0 = 2.557335\,\text{fs}$ ($\text{FWHM}_0 = 6.022063\,\text{fs}$, TL optical FWHM `303.0442 meV`), $\text{FWHM}_{\rm inst} = 2.424276\,\text{meV}$, electron Fourier FWHM `9.124755 meV`, and exact coherent $\text{FWHM}_{\rm eff} = 9.441589\,\text{meV}$, explaining the experimentally resolved `11 meV` feature.
+
+**(c) Bipartite electron–photon Robertson–Schrödinger admissibility.** On the composite Hilbert space $\mathcal{H}_e \otimes \mathcal{H}_p$ with canonical ordering $(\hat{t}_e, \hat{E}_e, \hat{t}_p, \hat{E}_p)$ and symplectic form $\Omega_{\rm symp} = \operatorname{diag}(J, J)$, $J = \begin{pmatrix}0 & 1 \\ -1 & 0\end{pmatrix}$, we have $[\hat{t}_e, \hat{E}_p] = 0$. The exact physicality criterion $\Sigma + \frac{i\hbar}{2}\Omega_{\rm symp} \succeq 0$ enforces $\sigma_{t_e}\sigma_{E_e} \ge \hbar/2$ and $\sigma_{t_p}\sigma_{E_p} \ge \hbar/2$ separately, while leaving the cross-product $\sigma_{t_e}\sigma_{E_p} > 0$ **unbounded from below**:
+- *Separable product Gaussian:* $\sigma_{t_e} = 0.2\,\text{fs}$ ($\sigma_{E_e} = 1.64553\,\text{eV}$) and $\sigma_{E_p} = 0.2\,\text{meV}$ ($\sigma_{t_p} = 1645.53\,\text{fs}$) yield $\sigma_{t_e}\sigma_{E_p} = 4\times 10^{-5}\,\text{eV}\cdot\text{fs} = 1.215414\times 10^{-4}\,(\hbar/2)$.
+- *Pure entangled two-mode squeezed vacuum (TMSV, $r=0.5$):* Arb/mpmath confirms $\det\Sigma/(\hbar/2)^4 = 1.0$, $\lambda_{\min}(\Sigma + \frac{i\hbar}{2}\Omega_{\rm symp}) = -4.75\times 10^{-75}$ (zero to 80 dps), and $\sigma_{t_e}\sigma_{E_p} = 6.17232\times 10^{-5}\,\text{eV}\cdot\text{fs} = 1.875482\times 10^{-4}\,(\hbar/2)$.
+- *Single-particle contrast:* attempting $\sigma_t = 1\,\text{fs}, \sigma_E = 1\,\text{meV}$ on one mode gives $\lambda_{\min} = -0.0985897 < 0$ (unphysical).
+
+**(d) Causal LTI resonance obstruction.** For a narrow causal Lorentzian susceptibility $\chi(\omega) = \frac{\chi_0\gamma/2}{\omega_0 - \omega - i\gamma/2}$ with FWHM $\Delta E_r = \hbar\gamma$, the impulse response decays in intensity with $1/e$ lifetime $\tau_r = 1/\gamma$, enforcing the exact causal identity $\tau_r\,\Delta E_r = \hbar = 0.658211957\,\text{eV}\cdot\text{fs}$ (e.g., $\hbar\gamma = 0.2\,\text{meV} \implies \tau_r = 3.291060\,\text{ps}$). Moreover, when driven by a narrowband laser of rms bandwidth $\sigma_E^{(L)} = 1\,\text{meV}$ ($\sigma_t^{(L)} = 329.106\,\text{fs}$), the intensity envelope $|E_{\rm loc}(t)|^2$ carries Fourier weight at the first harmonic $m=1$ of a $\hbar\Omega = 2.0\,\text{eV}$ electron comb proportional to $\exp\!\bigl[-\frac{1}{2}(\Omega\sigma_t^{(L)})^2\bigr] = \exp(-5\times 10^5)$. **Consequence:** a stationary LTI sample cannot convert a sub-meV laser envelope into a sub-fs envelope transient; simultaneous sub-fs timing and sub-meV spectral resolution in a single experiment *necessarily* requires either (i) phase-locked sampling of the optical carrier oscillation, or (ii) a two-timescale observable $P(\omega_L, \tau)$ in which a fast transient/pump modulation $M(t)$ ($\sigma_M < 1\,\text{fs}$) gates the narrow resonance response. $\square$
+
+---
+
+## 3. Theorem 2 — Exact Comb-EEGS Response Kernel, Talbot Blur, and Working Point
+
+Let the probe electron be prepared by a monochromatic PINEM modulator of photon energy $\hbar\Omega$ (period $T_\Omega = 2\pi/\Omega$) and coupling $\beta_m$, then propagated by distance $d$ (Talbot distance $z_T = 4\pi m_e v^3\gamma^3/(\hbar\Omega^2)$). In the nonrecoil frame $s = t - z/v$,
+
+$$\psi_e(s) = g_0(s)\,\sum_{\ell=-\infty}^{\infty} c_\ell\,e^{-i\ell\Omega s}, \qquad c_\ell = J_\ell(2|\beta_m|)\,e^{i\ell\theta_m - 2\pi i\ell^2 d/z_T},$$
+
+with incident Gaussian envelope $g_0(s) = (2\pi\sigma_{t,0}^2)^{-1/4} e^{-s^2/(4\sigma_{t,0}^2)}$ and rms energy spread $\sigma_{E,0} = \hbar/(2\sigma_{t,0})$.
+
+**(a) Exact sideband variance, Graf harmonic identity, and harmonic ceiling.** By Jacobi–Anger / Parseval, $\sum_{\ell=-\infty}^{\infty} \ell^2 J_\ell(2|\beta_m|)^2 = 2|\beta_m|^2$ (80-dps residual `3.37e-80` at $|\beta_m|=3$), so the comb rms energy spread is $\sigma_E^{\rm comb} = \sqrt{2}\,|\beta_m|\,\hbar\Omega$, yielding the Heisenberg spike floor $\sigma_t^{\rm spike} \ge (2\sqrt{2}\,|\beta_m|\,\Omega)^{-1}$. Shifting to the spike peak time $t_0$, the intensity Fourier series $|\mathcal{P}_d(t_0 + u)|^2 = \sum_{m\in\mathbb{Z}} M_m e^{-im\Omega u}$ satisfies the exact complex Graf identity (80-dps residuals $\le 3.26\times 10^{-81}$ for $m=1,\dots,4$):
+
+$$M_m = i^m\,e^{-im\Omega t_0}\,J_m\!\bigl(4|\beta_m|\sin(2\pi m d/z_T)\bigr),$$
+
+bounding every nonzero harmonic by $|M_m|^2 \le \max_x J_m(x)^2$. Explicit maxima: $m=1$: `0.3385671392` (`x = 1.841183781`), $m=2$: `0.2366809678` (`x = 3.054236928`), $m=3$: `0.1886985181` (`x = 4.201188941`), $m=4$: `0.1597217004` (`x = 5.317553126`). Thus a monochromatic sinusoidal PINEM comb strictly satisfies $|M_m|^2 < 34\%$ for all $m \ge 1$ and always carries an inter-spike pedestal.
+
+**(b) Universal velocity-dispersion Talbot blur.** An energy offset $\delta E$ shifts the velocity by $\delta v = \delta E/(m_e\gamma^3 v)$ and the $m$-th harmonic arrival phase by $\Delta\phi_m = -m\Omega d\,\delta v/v^2 = -4\pi m (d/z_T)\,\delta E/(\hbar\Omega)$. Both $m_e$, $v$, and $\gamma$ cancel identically, yielding the universal temporal blur and Gaussian harmonic visibility factor:
+
+$$\sigma_{t,{\rm blur}} = \frac{4\pi\hbar\,(d/z_T)\,\sigma_{E,0}}{(\hbar\Omega)^2} = \frac{2\,(d/z_T)\,T_\Omega\,\sigma_{E,0}}{\hbar\Omega}, \qquad D_m = \exp\!\left(-\frac{1}{2}m^2\Omega^2\sigma_{t,{\rm blur}}^2\right).$$
+
+**Talbot Compression Table ($\hbar\Omega = 2.0\,\text{eV}$, $T_\Omega = 2.067833848\,\text{fs}$, peak at $t_0 = +T_\Omega/4 = 0.516958\,\text{fs}$):**
+
+| $\|\beta_m\|$ | $(d/z_T)_{\rm opt}$ | $P_{\rm peak}$ | $P_{\min}$ | Norm err | FWHM (as) | Period rms (as) | Heis. LB (as) | $\|M_1\|^2$ | $\sigma_{t,{\rm blur}}$ at 50 meV (as) | $D_1$ (50 meV) | $D_1$ (500 meV) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.5 | 0.114825 | 2.91214 | 0.23540 | $8.5\times 10^{-80}$ | 564.03 | 402.76 | 232.71 | 0.27723 | 11.872 | 0.999350 | 0.937007 |
+| 1.0 | 0.063640 | 4.67928 | 0.08481 | $2.7\times 10^{-71}$ | 314.20 | 387.10 | 116.36 | 0.31953 | 6.580 | 0.999800 | 0.980212 |
+| 2.0 | 0.030056 | 7.59359 | 0.00786 | $4.5\times 10^{-67}$ | 163.25 | 391.12 | 58.18 | 0.31157 | 3.107 | 0.999955 | 0.995552 |
+| 3.0 | 0.018902 | 9.94561 | 0.00127 | $1.8\times 10^{-67}$ | 111.29 | 397.14 | 38.79 | 0.29787 | 1.954 | 0.999982 | 0.998238 |
+| 5.0 | 0.010556 | 13.74160 | 0.06156 | $3.2\times 10^{-72}$ | 69.67 | 405.35 | 23.27 | 0.27823 | 1.091 | 0.999995 | 0.999450 |
+
+*(Note: at $|\beta_m|=5.0$ the narrow peak FWHM shrinks to `69.67 as`, while sidelobes lift $P_{\min}$ from `0.00127` to `0.06156` and the single-period rms stays near `~400 as` because of pedestal wings.)*
+
+**(c) Sideband non-overlap and exact half-harmonic collision.** For $0 < \omega_L < \Omega$, elastic teeth lie at $E_0 + \ell\hbar\Omega$, first-order gain teeth at $E_0 + \ell\hbar\Omega + \hbar\omega_L$, and first-order loss teeth at $E_0 + (\ell+1)\hbar\Omega - \hbar\omega_L$. Clean separation requires $\min(\omega_L, \Omega - \omega_L, |\omega_L - \Omega/2|) \gg \sigma_{E,0}/\hbar$. At exact degeneracy $\omega_L = \Omega/2$, gain from tooth $\ell$ and loss from tooth $\ell+1$ coalesce coherently with amplitude $A_{\ell+1/2} = -c_\ell\beta_s e^{i\omega_L\tau} + c_{\ell+1}\beta_s^* e^{-i\omega_L\tau}$. Summing over $\ell \in \mathbb{Z}$ yields the exact FREHD-type interference identity:
+
+$$\sum_{\ell\in\mathbb{Z}} |A_{\ell+1/2}(\tau)|^2 = 2|\beta_s|^2 - 2\operatorname{Re}\!\left\{\beta_s^2\,e^{i\Omega\tau}\,M_{1,0}\right\}, \qquad M_{1,0} \equiv \sum_\ell c_\ell c_{\ell+1}^* = i\,J_1\!\bigl(4|\beta_m|\sin(2\pi d/z_T)\bigr).$$
+
+At $\hbar\omega_L = 1.0\,\text{eV}$, $|\beta_m|=3.0$, $d/z_T = 0.01890205$, $\beta_s = 0.03 + 0.02i$, $\tau = 0.37\,\text{fs}$, both sides equal `0.003657924214608923570138` to residual **`2.51886e-68`**.
+
+**(d) Exact post-selection filter kernel.** Passing the scattered electron through a spectral filter $W(E) \ge 0$ yields the exact bilinear response
+
+$$P_W(\omega_L, \tau) = \int dt\,dt'\,\psi_e(t-\tau)\psi_e^*(t'-\tau)\,K_W(t-t')\,E_{\rm loc}(t;\omega_L)E_{\rm loc}^*(t';\omega_L), \qquad K_W(\Delta t) = \int \frac{dE}{2\pi\hbar}\,W(E)\,e^{iE\Delta t/\hbar}.$$
+
+- *Unfiltered* ($W\equiv 1$): $K_W(\Delta t) = \delta(\Delta t)$ (exact density cross-correlation, but maximal ZLP shot noise).
+- *Single-tooth filter* ($\sigma_W \ll \hbar\Omega$): destroys inter-sideband coherence for narrowband signals, retaining coherence only for broadband transients ($\sigma_M \lesssim 1/\Omega$).
+- *Periodic comb-passband filter* $W_{\rm comb}(E) = \sum_\ell \exp[-(E - E_0 - \ell\hbar\Omega - \hbar\omega_L)^2/(2\sigma_W^2)]$: rejects all elastic comb teeth while collecting all shifted gain teeth, with exact Dirac-comb echo kernel
+
+$$K_{W_{\rm comb}}(\Delta t) = \frac{\sqrt{2\pi}\,\sigma_W}{\hbar\Omega}\sum_{n\in\mathbb{Z}} \exp\!\left(-\frac{\sigma_W^2 n^2 T_\Omega^2}{2\hbar^2}\right) e^{i(E_0/\hbar + \omega_L)nT_\Omega}\,\delta(\Delta t - nT_\Omega).$$
+
+**(e) Explicit sub-fs / sub-meV working point (and periodicity caveat).** Choosing $\hbar\Omega = 2.0\,\text{eV}$, $|\beta_m|=3.0$, $d/z_T = 0.01890205315$, $\sigma_{E,0} = 50\,\text{meV}$ ($\sigma_{t,0} = 6.58212\,\text{fs}$), resonance $\hbar\omega_0 = 0.65\,\text{eV}$ (far from $0$, $1.0$, and $2.0\,\text{eV}$), linewidth $\hbar\gamma = 0.20\,\text{meV}$, laser rms $\sigma_E^{(L)} = 0.10\,\text{meV}$ (FWHM `0.235482 meV`), comb filter $\sigma_W = 0.12\,\text{eV}$, and transient gate intensity rms $\sigma_M = 0.25\,\text{fs}$:
+- **Spectral resolution (exact Voigt FWHM):** `0.3601135677 meV` ($< 1\,\text{meV}$).
+- **Probe spike FWHM / Talbot blur:** `111.289 as` / `1.954 as` (visibility $D_1 = 0.999982$).
+- **Comb-filtered delay profile (incl. blur and $n=\pm 1,\pm 2,\pm 3$ echoes):** peak `2.19348`, baseline `0.42764`, visibility `0.67370`, **FWHM above baseline `625.059 as`**, excess rms `270.369 as`, echo relative correction `6.917e-5`.
+- **Background rejection & acceptance:** elastic leakage `4.25441e-7`, loss leakage `4.08284e-8`, exact Poisson-summed comb acceptance $\eta_W = 0.1503734266$, echo filter factor $e^{-\sigma_W^2 T_\Omega^2/(2\hbar^2)} = 0.931405$ (suppressed by $e^{-T_\Omega^2/(8\sigma_M^2)}$ for $n\neq 0$).
+- **Joint cross-products:** $\text{FWHM}_t\cdot\text{FWHM}_E = 2.25092\times 10^{-4}\,\text{eV}\cdot\text{fs}$ ($1.2334\times 10^{-4}$ of the Gaussian bound); Gaussian-equivalent $\sigma_{t,{\rm eq}}\sigma_{E,{\rm eq}} = 7.23349\times 10^{-6}\,\text{eV}\cdot\text{fs}$ ($2.1979\times 10^{-5}\,(\hbar/2)$); even using the full periodic-pedestal rms `397.14 as` times Voigt FWHM `0.36011 meV` gives `1.430e-4 eV·fs` ($4.346\times 10^{-4}\,(\hbar/2)$).
+- **Periodicity caveat:** Because the comb repeats every $T_\Omega = 2.06783\,\text{fs}$, this working point unambiguously resolves periodic/sub-cycle phenomena modulo $T_\Omega$; isolating a single non-periodic sub-fs event requires single-spike gating (e.g., Kozák 2019; Morimoto & Baum 2020). $\square$
+
+---
+
+## 4. Theorem 3 — Exact $2\times 2$ Fisher Calibration and Shot-Noise Detection Budget
+
+For Poisson counting measurements $k_j \sim \operatorname{Poisson}(N_{\rm pt}[p_{\rm sig}(\mathbf{x}_j; E_0, \tau_0) + p_{\rm bg}])$, the Fisher Information Matrix is $\mathcal{I}_{ab} = N_{\rm pt}\sum_j (\partial_a p_{\rm sig})(\partial_b p_{\rm sig})/(p_{\rm sig}+p_{\rm bg})$.
+
+**(a) Exact continuum Fisher information for spectral and temporal calibration.**
+- *Lorentzian resonance center $E_0$* with $p(\delta) = p_0/(1 + 4\delta^2/\Gamma^2)$ and uniform background $p_{\rm bg} = b\,p_0$ (derived by exact partial fractions, fixing a `SymPy 1.14.0` integration bug that returned a factor-of-2 error and wrong $b^{3/2}$ coefficient):
+
+$$I_{\rm lor}(b) = \frac{\pi p_0}{\Gamma}\Bigl(1 - 4b - 8b^2 + 8b^{3/2}\sqrt{1+b}\Bigr), \qquad I_{\rm lor}(0) = \frac{\pi p_0}{\Gamma}.$$
+
+Verified against 80-dps `mpmath.quad` at $b \in \{0, 0.01, 0.1, 1.0, 10.0\}$ ($\Gamma = 0.2\,\text{meV}$, $p_0=1$):
+
+| $b = p_{\rm bg}/p_0$ | Exact closed form | 80-dps `mp.quad` | Relative error | $I_{\rm lor}(b)/I_{\rm lor}(0)$ | $I_{\rm gau}(b)/I_{\rm gau}(0)$ |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 15.7079632679 | 15.7079632679 | 0 | 1.000000 | 1.000000 |
+| 0.01 | 15.1933688283 | 15.1933688283 | 0 | 0.967240 | 0.921109 |
+| 0.1 | 12.3359345298 | 12.3359345298 | $1.4\times 10^{-81}$ | 0.785330 | 0.671432 |
+| 1.0 | 4.9277215789 | 4.9277215789 | $2.4\times 10^{-80}$ | 0.313708 | 0.234853 |
+| 10.0 | 0.7395079161 | 0.7395079161 | $2.3\times 10^{-77}$ | 0.047079 | 0.033548 |
+
+- *Gaussian transient timing $\tau_0$* with $p(\tau) = p_0 e^{-(\tau-\tau_0)^2/(2\sigma_\tau^2)}$: $I_{\rm gau}(0) = \sqrt{2\pi}\,p_0/\sigma_\tau$ (`8.3554275821` at $\sigma_\tau = 0.3\,\text{fs}$).
+- *Coupled chirped $2\times 2$ FIM:* for $p(\delta,\tau) = p_0\exp[-\delta^2/(2\sigma_E^2) - (\tau - \alpha_c\delta)^2/(2\sigma_\tau^2)]$ (background-free), normalizing by $2\pi\sigma_E\sigma_\tau p_0$ yields $\mathcal{I} = \begin{pmatrix}\sigma_E^{-2}+\alpha_c^2\sigma_\tau^{-2} & -\alpha_c\sigma_\tau^{-2} \\ -\alpha_c\sigma_\tau^{-2} & \sigma_\tau^{-2}\end{pmatrix}$ with $\det\mathcal{I} = (\sigma_E\sigma_\tau)^{-2}$, correlation $\rho^2 = \alpha_c^2\sigma_E^2/(\alpha_c^2\sigma_E^2 + \sigma_\tau^2)$, and joint Cramér–Rao product inflation $(1-\rho^2)^{-1/2} = \sqrt{\alpha_c^2\sigma_E^2 + \sigma_\tau^2}/\sigma_\tau$ (`SymPy` residual `0`). At $(\sigma_E,\sigma_\tau,\alpha_c) = (0.3\,\text{meV}, 0.3\,\text{fs}, 0.5\,\text{fs/meV})$: $\rho^2 = 0.2$, inflation $= \sqrt{5}/2 = 1.1180339887$.
+
+**(b) Comb-filtered vs. unfiltered shot-noise detection budget.** At $\text{SNR}=5$, $p_0 = 10^{-4}$ (Auad et al. 2023 scale), gate duty factor $f_{\rm gate} = 0.2$, exact Theorem 2 comb acceptance $\eta_W = 0.15037343$, and elastic leakage $B_{\rm leak} = 4.2544\times 10^{-7}$:
+- *Comb-filtered EEGS:* $N_{\min} = \text{SNR}^2(\eta_W f_{\rm gate} p_0 + B_{\rm leak})/(\eta_W f_{\rm gate} p_0)^2 = \mathbf{9.488558\times 10^6}$ electrons (`9.49 s` per point at $10^6\,\text{e}^-/\text{s}$ UTEM; `7,601 s` $\approx 2.11\,\text{h}$ at $0.2\,\text{fA} = 1{,}248\,\text{e}^-/\text{s}$ monochromated STEM).
+- *Unfiltered total-current detection:* $N_{\min} = \text{SNR}^2(1 + f_{\rm gate} p_0)/(f_{\rm gate} p_0)^2 = \mathbf{6.250125\times 10^{10}}$ electrons (`17.36 h` per point at $10^6\,\text{e}^-/\text{s}$ UTEM).
+- **Exact dose advantage factor:** **`6,587.01×`**. $\square$
+
+---
+
+## 5. Theorem 4 — Verbatim Audit of Seven Primary Sources
+
+All published numbers and equations below were inspected directly from downloaded open-access arXiv bundles and checked symbolically (`SymPy`) and numerically (`60–80 dps` `mpmath`/Arb):
+
+1. **`arXiv:2010.13510` (García de Abajo & Di Giulio, *ACS Photonics* 8, 945–974, 2021) — EXACT ERRATUM (line 619):**
+   - Printed free-electron density-matrix propagator: $T(z,z') = (-i\gamma^2 q_0/2\pi d)\exp[(i\gamma^2 q_0/2d)(z^2 + z'^2)]$.
+   - Exact unitary propagator $\rho^f = K\rho^i K^\dagger$ (with $a = \gamma^2 q_0/d$): $T_{\rm exact}(z,z') = (\gamma^2 q_0/2\pi d)\exp[(i\gamma^2 q_0/2d)(z^2 - z'^2)]$. Both the `-i` factor and the `+` sign break Hermiticity and trace conservation (for a Gaussian pure state with $s=1, a=3$: $\operatorname{Tr}\rho^f_{\rm printed} = 0.9614268818 - 0.1560181048\,i$, $|\operatorname{Tr}| = 0.9740037464 \ne 1$, whereas $T_{\rm exact}$ gives exact Hermiticity residual `0` and $\operatorname{Tr} = 1$). The accompanying sentence also swaps `eq \ref{PPINEM}` and `eq \ref{PPINEMd}`.
+   - Other checks: $z_T(100\,\text{keV}, 1.5\,\text{eV}) = 158.6214\,\text{mm}$ (printed `159 mm`); $E_{\rm thres} = 5.0925\times 10^{12}\,\text{V/m}$; Coulomb estimate `14.400 meV` / `0.07842 urad`; Graf `MMnum` exact to `~1e-81`; $\max|M_1|^2 = 0.3385671392 < 0.34$ (printed `< 34%`); minor prose omission of $2\pi$ on line 417 (`v/\omega_{n0}` vs. Eq. `psicomb` `2\pi s v/\omega_{n0}`).
+2. **`arXiv:2212.12457v1` (Auad et al., *Nat. Commun.* 14, 4442, 2023):**
+   - Minor omission on line 480: integrand lacks the prefactor $c/(4\pi\hbar\omega)$ stated in line 477, though the final RHS $c/(8Q\hbar)$ is exact.
+   - Threshold $I_{\rm thresh}(2\,\text{eV}) = \hbar\omega_0^4/(2c^2) = 5.001055484\times 10^{10}\,\text{W/m}^2$ (printed `5e10 W/m^2`); at $I = 10^8\,\text{W/m}^2$, $\mathcal{R}^{\rm EEGS}_{\rm CL}(Q=200) = 0.399916$ (`inv = 2.5005`, printed `0.4` / `2.5`) and $\mathcal{R}^{\rm EEGS}_{\rm CL}(Q=10^4) = 19.9958$ (`inv = 0.05001`, printed `20` / `0.05`); `2 pm` step at `592.6 nm` $= 7.06111\,\mu\text{eV}$; PS sphere $E_0/(194\,\mu\text{eV}) = 10784.6$ vs. printed `10541` (`2.3%`, consistent with fit/wavelength offset inside the 580–605 nm scan).
+3. **`arXiv:2105.03729v2` (Henke et al., *Nature* 600, 653–658, 2021):**
+   - At `1549.4 nm` (`0.800208 eV`): $h\cdot 390\,\text{MHz} = 1.612910\,\mu\text{eV}$ ($Q = 496{,}127$), $h\cdot 560\,\text{MHz} = 2.315974\,\mu\text{eV}$; the reported `3.2 ueV` feature equals `1.98399 × h\kappa` (double-peaked split linewidth); $P(g=1) = 0.884210\,\mu\text{W}$ (printed `~1 uW`).
+4. **`arXiv:2305.03005v1` (Gaida et al., *Nat. Photonics* 18, 509–515, 2024):** Exact check $N = 1/(4\eta^2 g^2) = 2500.0$ at $g=0.1, \eta=0.1$.
+5. **`arXiv:2405.12017v1` (Müller et al., 2024):** Exact chirped-pulse overlap `9.44159 meV` vs. `11 meV` observed (Theorem 1(b)).
+6. **`arXiv:2411.14518v1` (Baum & Ropers, 2024):** `f_gate = 625 as / 600 fs = 1.04167e-3`, `delta = 4.16667e-6`, exact `T_min = 160.0 h` (`173.611 h` with rounded `f_gate = 1e-3`, printed `~170 h`).
+7. **`arXiv:2503.14678v2` (Roadmap, Secs. 6.2 & 6.5):** $\hbar/2 = 0.3291059785\,\text{eV}\cdot\text{fs}$ (printed `0.329 eV fs`); target ratio `0.0030385349`.
+
+---
+
+## 6. Reproducibility and Honest Limitations
+
+- **Verification:** `PYTHONDONTWRITEBYTECODE=1 bash verify.sh` completes in `~1.5 s` single-core and is byte-identical across repeated runs; `PYTHONDONTWRITEBYTECODE=1 python3 verify.py --tamper` passes an unmutated baseline check and rejects `16/16` independent mutations across all four theorems.
+- **What remains open:** No experimental realization combining a $\sim 2\,\text{eV}$ Talbot-compressed electron comb, a phase-locked sub-meV tunable laser ($< 2\,\text{eV}$), and a periodic comb-passband electron energy filter has yet been demonstrated in a TEM; additionally, extending the theory beyond the nonrecoil, weak-sample-coupling, and single-mode Gaussian-filter limits (including space-charge broadening, higher-order laser-damage constraints, and isolated single-pulse extraction) remains open.

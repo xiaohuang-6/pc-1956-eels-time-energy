@@ -1,0 +1,43 @@
+{
+  "arxiv_2010_13510": {
+    "zT_100keV_1p5eV_mm": "158.6214322",
+    "zT_printed_mm": "159",
+    "E_thres_V_per_m": "5.0924973e+12",
+    "coulomb_dE_meV": "14.399645",
+    "coulomb_theta_urad": "0.078415194",
+    "max_M1_sq": "0.338567139228272456751414",
+    "max_M1_sq_printed_bound": "0.34",
+    "line619_erratum_trace_a3_s1_re": "0.96142688178834322616",
+    "line619_erratum_trace_a3_s1_im": "-0.15601810479959337014",
+    "line619_erratum_trace_a3_s1_abs": "0.97400374642529676442"
+  },
+  "arxiv_2212_12457": {
+    "I_thresh_2eV_W_per_m2": "50010554841.9",
+    "I_thresh_printed_W_per_m2": "5e10",
+    "R_Q200_I1e8": "0.3999155791",
+    "R_Q1e4_I1e8": "19.99577895",
+    "inv_R_Q200": "2.500527742",
+    "inv_R_Q1e4": "0.05001055484",
+    "ps_Q_from_592p6nm_194ueV": "10784.57318",
+    "ps_Q_printed": "10541",
+    "step_2pm_ueV": "7.061111023"
+  },
+  "arxiv_2105_03729": {
+    "E0_eV": "0.8002078123",
+    "h_kappa_390MHz_ueV": "1.612910402",
+    "h_fwhm_560MHz_ueV": "2.31597391",
+    "Q_from_390MHz": "496126.6363",
+    "double_peak_3p2ueV_over_h_kappa": "1.983991173",
+    "P_g1_uW": "0.8842099749"
+  },
+  "arxiv_2305_03005": {
+    "N_frehd_g0p1_eta0p1": "2500.0"
+  },
+  "arxiv_2411_14518": {
+    "T_min_rounded_hours": "173.6111111",
+    "T_min_exact_hours": "160.0",
+    "T_min_printed_hours": "170",
+    "f_gate_exact": "0.001041666667",
+    "delta_exact": "4.166666667e-6"
+  }
+}
