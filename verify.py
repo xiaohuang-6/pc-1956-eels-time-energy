@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent verification and 20/20 --tamper suite for PC-1956 partial result (rev 1)."""
+"""Independent verification and 22/22 --tamper suite for PC-1956 partial result (rev 2)."""
 import argparse
 import json
 import shutil
@@ -66,17 +66,35 @@ def verify_root(root: Path, quiet: bool = False) -> dict:
     assert sp.simplify(excess - sp.sympify(t1["sympy_residuals"]["chirped_excess_over_1_over_4se2"], locals={"s0": s0, "se": se, "phi2_r": phi2_r})) == 0
     assert sp.simplify(se**2 * hbar_s**2 * (1 / (4 * se**2) + alpha_r**2 * se**2) - (hbar_s * alpha_r * se**2) ** 2 - hbar_s**2 / 4) == 0
 
-    # Muller 2024 chirped pulse
+    # Muller 2024 chirped pulse: coherent product-wavepacket width vs W=1 intensity-gated delay-scan width
     phi2 = mp.mpf("54300")
     sL_m = mp.mpf("25000") / c_fwhm
     s0_m = mp.sqrt((sL_m**2 - mp.sqrt(sL_m**4 - phi2**2)) / 2)
+    C_m = phi2 / (4 * s0_m**2 * sL_m**2)
     se_m = mp.mpf("200") / c_fwhm
     sw2_coh = (phi2**2 + 4 * s0_m**4 + 8 * s0_m**2 * se_m**2 + 4 * se_m**4) / (
         4 * se_m**2 * (phi2**2 + 4 * s0_m**4 + 4 * s0_m**2 * se_m**2)
     )
     fwhm_eff_m = c_fwhm * hbar_eVfs * mp.sqrt(sw2_coh) * 1000
-    check_close(mp.mpf(t1["muller2024_chirp"]["exact_coherent_fwhm_eff_meV"]), fwhm_eff_m, mp.mpf("1e-8"), "t1.muller_fwhm_eff")
-    check_close(mp.mpf(t1["muller2024_chirp"]["electron_fourier_fwhm_meV"]), c_fwhm * hbar_eVfs / (2 * se_m) * 1000, mp.mpf("1e-8"), "t1.muller_e_fwhm")
+    m24 = t1["muller2024_chirp"]
+    check_close(mp.mpf(m24["exact_coherent_fwhm_eff_meV"]), fwhm_eff_m, mp.mpf("1e-8"), "t1.muller_fwhm_eff")
+    check_close(mp.mpf(m24["electron_fourier_fwhm_meV"]), c_fwhm * hbar_eVfs / (2 * se_m) * 1000, mp.mpf("1e-8"), "t1.muller_e_fwhm")
+    opt_line_m = c_fwhm * hbar_eVfs / mp.sqrt(2 * phi2) * 1000
+    check_close(mp.mpf(m24["W1_min_intensity_fwhm_meV"]), c_fwhm * hbar_eVfs * C_m * mp.sqrt(phi2) * 1000, mp.mpf("1e-8"), "t1.muller_w1_min")
+    for idx_f, fe_s in enumerate(m24["electron_fwhm_sweep_fs"]):
+        se_f = mp.mpf(fe_s) / c_fwhm
+        sw2_f = (phi2**2 + 4 * s0_m**4 + 8 * s0_m**2 * se_f**2 + 4 * se_f**4) / (
+            4 * se_f**2 * (phi2**2 + 4 * s0_m**4 + 4 * s0_m**2 * se_f**2)
+        )
+        check_close(mp.mpf(m24["coherent_product_fwhm_sweep_meV"][idx_f]), c_fwhm * hbar_eVfs * mp.sqrt(sw2_f) * 1000, mp.mpf("1e-8"), f"t1.muller_coh_{fe_s}")
+        sw_opt_m = (opt_line_m / 1000 / hbar_eVfs) / c_fwhm
+        s0e2_opt = s0_m**2 + 1 / (4 * sw_opt_m**2)
+        sLe2_opt = s0e2_opt + phi2**2 / (4 * s0e2_opt)
+        check_close(mp.mpf(m24["W1_delay_scan_opt_gauss_meV"][idx_f]), c_fwhm * hbar_eVfs * C_m * mp.sqrt(se_f**2 + sLe2_opt) * 1000, mp.mpf("1e-8"), f"t1.muller_w1_opt_{fe_s}")
+        sw_21 = (mp.mpf("0.0021") / hbar_eVfs) / c_fwhm
+        s0e2_21 = s0_m**2 + 1 / (4 * sw_21**2)
+        sLe2_21 = s0e2_21 + phi2**2 / (4 * s0e2_21)
+        check_close(mp.mpf(m24["W1_delay_scan_2p1meV_gauss_meV"][idx_f]), c_fwhm * hbar_eVfs * C_m * mp.sqrt(se_f**2 + sLe2_21) * 1000, mp.mpf("1e-8"), f"t1.muller_w1_2p1_{fe_s}")
 
     # Bipartite 4x4 covariance matrix check in Arb (separable & TMSV)
     cross_sep = mp.mpf("0.2") * mp.mpf("0.0002")
@@ -354,11 +372,16 @@ def verify_root(root: Path, quiet: bool = False) -> dict:
         "claim_type": "partial_result",
         "primary_sources_count": 7,
         "problem": "PC-001956",
-        "tamper_tests_rejected": "20/20",
+        "tamper_tests_rejected": "22/22",
         "thm1_hbar_over_2_eV_fs": mp.nstr(hbar_half, 10),
-        "thm1_muller_fwhm_eff_meV": t1["muller2024_chirp"]["exact_coherent_fwhm_eff_meV"],
+        "thm1_muller_coh_prod_200fs_meV": m24["exact_coherent_fwhm_eff_meV"],
+        "thm1_muller_coh_prod_25fs_meV": m24["coherent_product_fwhm_sweep_meV"][0],
+        "thm1_muller_w1_2p1_100fs_meV": m24["W1_delay_scan_2p1meV_gauss_meV"][2],
+        "thm1_muller_w1_2p1_25fs_meV": m24["W1_delay_scan_2p1meV_gauss_meV"][0],
+        "thm1_muller_w1_opt_25fs_meV": m24["W1_delay_scan_opt_gauss_meV"][0],
         "thm1_sep_cross_over_hb2": mp.nstr(mp.mpf(t1["bipartite_covariance"]["separable_cross_over_hbar_over_2"]), 8),
         "thm1_target_ratio_to_hb2": mp.nstr(mp.mpf(t1["target_1fs_1meV"]["ratio_to_hbar_over_2"]), 8),
+        "thm2_amgm_equal_factor": mp.nstr(mp.exp(-mp.pi / 2), 10),
         "thm2_b3_blur_50meV_as": row_b3["blur_50meV_as"],
         "thm2_b3_dz_opt": mp.nstr(dz_b3, 10),
         "thm2_b3_spike_fwhm_as": row_b3["fwhm_as"],
@@ -399,6 +422,8 @@ def run_tamper_suite(root: Path) -> None:
         ("t1_target_ratio", mut("data/theorem1_uncertainty.json", lambda d: d["target_1fs_1meV"].__setitem__("ratio_to_hbar_over_2", "0.004"))),
         ("t1_sympy_residual", mut("data/theorem1_uncertainty.json", lambda d: d["sympy_residuals"].__setitem__("chirped_spectral_variance", "1"))),
         ("t1_muller_fwhm", mut("data/theorem1_uncertainty.json", lambda d: d["muller2024_chirp"].__setitem__("exact_coherent_fwhm_eff_meV", "12.0"))),
+        ("t1_muller_w1_opt_25fs", mut("data/theorem1_uncertainty.json", lambda d: d["muller2024_chirp"]["W1_delay_scan_opt_gauss_meV"].__setitem__(0, "73.0"))),
+        ("t1_muller_w1_2p1_100fs", mut("data/theorem1_uncertainty.json", lambda d: d["muller2024_chirp"]["W1_delay_scan_2p1meV_gauss_meV"].__setitem__(2, "18.3"))),
         ("t1_bipartite_cross", mut("data/theorem1_uncertainty.json", lambda d: d["bipartite_covariance"].__setitem__("separable_cross_eV_fs", "0.0001"))),
         ("t1_tmsv_det", mut("data/theorem1_uncertainty.json", lambda d: d["bipartite_covariance"].__setitem__("tmsv_det_over_hbar_over_2_pow4", "1.5"))),
         ("t2_T_omega", mut("data/theorem2_comb_eegs.json", lambda d: d["comb_params"].__setitem__("T_Omega_fs", "2.1"))),

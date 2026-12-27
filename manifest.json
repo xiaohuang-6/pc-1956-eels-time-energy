@@ -1,16 +1,16 @@
 {
   "files": {
     "README.md": {
-      "bytes": 5562,
-      "sha256": "83e20ea2cac1be915f8eafe33bf65cc7d26940529b31ac82bcb707e6cc0c35ca"
+      "bytes": 5987,
+      "sha256": "b798c700f52e0394a34e5cb3f369526808b95eaeb121e5a675b1059c0f074dd1"
     },
     "check_output.txt": {
-      "bytes": 1544,
-      "sha256": "2a54c8650f81e466e7c1860caad6b65e35c3b7b9ffb58e0c0f54d75870e1522a"
+      "bytes": 1779,
+      "sha256": "80666e4aceac1281e2fd3b8118446281809e7b9410bbae7f9de3b31c4ba2154c"
     },
     "data/theorem1_uncertainty.json": {
-      "bytes": 2125,
-      "sha256": "e10a16fc8501312752830534f2c95c9671bcfb43af3fbd4b821a4579a9e73df6"
+      "bytes": 3333,
+      "sha256": "731667cd42e0221956eba3b3b13fec438a002c21fc4650dc3c439a585856a41a"
     },
     "data/theorem2_comb_eegs.json": {
       "bytes": 8098,
@@ -25,24 +25,24 @@
       "sha256": "ad602608a0d473dbb658056c8c6441f573c83daf76cd3424510a1515e0972d28"
     },
     "log.md": {
-      "bytes": 7036,
-      "sha256": "33e65a7fc3f9e90482d4414a4b74cf235120ddff59142c7c0e33212ca7e33315"
+      "bytes": 8887,
+      "sha256": "86e26cd2dbfc51af9c2a6ae6970dcbd38bb4bf544ae955e3e94622a9ea45a9f1"
     },
     "proof.md": {
-      "bytes": 35155,
-      "sha256": "96ae66c6b271603829f90a3a2372efcc4745a53664193ec6ef85f9dbb30fdae1"
+      "bytes": 40006,
+      "sha256": "037403f56fd07a3e1280d4f9a7fec0bf8b06dc58199dca5377d22ada609c9245"
     },
     "summary.json": {
-      "bytes": 1273,
-      "sha256": "134d054ccae0682f0d8d7bd2837fa2eacfdee9720aeb010cb48afb19faf00077"
+      "bytes": 1518,
+      "sha256": "cb392df2b871e59b4f438d88fff753bdaea0fcdf22605feb3ebf36ea2fbbc37d"
     },
     "trace/events.jsonl": {
       "bytes": 326498,
       "sha256": "09d0cba2708166c4705bf36a716556b617d2a21b6dd346695cffc5820317c489"
     },
     "verify.py": {
-      "bytes": 27271,
-      "sha256": "ecd64a1b001c972978a2bda3e876069f2e3b8045447b9a29bf3edb7a1b37edc3"
+      "bytes": 29400,
+      "sha256": "919a95b8053dcec86e9dd9ffd5b5a308ebcbfc27aea0db70e6c5eae9a2adc491"
     },
     "verify.sh": {
       "bytes": 252,

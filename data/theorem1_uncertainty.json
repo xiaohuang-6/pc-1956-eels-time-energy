@@ -19,6 +19,7 @@
     "robertson_schrodinger_det_minus_hbar2_over_4": "0"
   },
   "muller2024_chirp": {
+    "role_note": "WITHDRAWN as delay-scan resolution limit or explanation of the 11 meV feature; retained only as the coherent product-wavepacket psi_e(t)E(t) sideband width alongside the W=1 intensity-gated delay-scan formula",
     "GDD_fs2": "54300",
     "tau_L_fwhm_fs": "25000",
     "tau_e_fwhm_fs": "200",
@@ -28,7 +29,48 @@
     "electron_fourier_fwhm_meV": "9.124755243",
     "chirp_inst_fwhm_meV": "2.424275716",
     "exact_coherent_fwhm_eff_meV": "9.441588834",
-    "observed_feature_meV": "11"
+    "observed_feature_meV": "11",
+    "chirp_rate_C_rad_per_fs2": "1.841620519e-5",
+    "chirp_dispersion_sqrt_phi2_fs": "233.023604",
+    "W1_opt_gaussian_line_fwhm_meV": "4.70336387",
+    "W1_min_intensity_fwhm_meV": "6.651560588",
+    "W1_min_amplitude_fwhm_meV": "9.406727195",
+    "electron_fwhm_sweep_fs": [
+      "25",
+      "50",
+      "100",
+      "200"
+    ],
+    "coherent_product_fwhm_sweep_meV": [
+      "72.99870747",
+      "36.50412583",
+      "18.28986907",
+      "9.441588834"
+    ],
+    "chirp_inst_fwhm_sweep_meV": [
+      "0.30304401",
+      "0.6060871108",
+      "1.212166949",
+      "2.424275716"
+    ],
+    "W1_delay_scan_opt_gauss_meV": [
+      "6.658460431",
+      "6.679116902",
+      "6.761111725",
+      "7.079600866"
+    ],
+    "W1_delay_scan_2p1meV_gauss_meV": [
+      "10.74590247",
+      "10.75871401",
+      "10.80980834",
+      "11.01181515"
+    ],
+    "W1_delay_scan_1p0meV_gauss_meV": [
+      "22.14641473",
+      "22.15263399",
+      "22.17749359",
+      "22.27665457"
+    ]
   },
   "bipartite_covariance": {
     "separable_sigma_te_fs": "0.2",
